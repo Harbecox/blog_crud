@@ -17,6 +17,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::resource('posts', PostController::class);
 Route::resource('users', UserController::class);
+Route::get('users/{user}/posts', [UserController::class, 'posts']);
+Route::get('users/{user}/comments', [UserController::class, 'comments']);
+Route::resource('posts', PostController::class);
+Route::get('posts/{post}/comments', [PostController::class, 'comments']);
 Route::resource('comments', CommentController::class);

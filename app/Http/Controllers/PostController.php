@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PostRequest;
+use App\Http\Resources\CommentResource;
 use App\Http\Resources\PostResource;
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
@@ -38,5 +40,12 @@ class PostController extends Controller
     {
         Post::query()->where('id',$id)->delete();
         return response()->json(true,204);
+    }
+
+    public function comments($id)
+    {
+        return Response()->json(
+            CommentResource::collection(Post::query()->where('id',$id)->firstOrFail()->comments)
+        );
     }
 }

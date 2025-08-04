@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UserRequest;
+use App\Http\Resources\CommentResource;
+use App\Http\Resources\PostResource;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -37,5 +39,19 @@ class UserController extends Controller
     {
         User::query()->where('id',$id)->delete();
         return response()->json(true,204);
+    }
+
+    public function posts($id)
+    {
+        return Response()->json(
+            PostResource::collection(PostResource::collection(User::query()->where('id',$id)->firstOrFail()->posts))
+        );
+    }
+
+    public function comments($id)
+    {
+        return Response()->json(
+            CommentResource::collection(CommentResource::collection(User::query()->where('id',$id)->firstOrFail()->comments))
+        );
     }
 }
